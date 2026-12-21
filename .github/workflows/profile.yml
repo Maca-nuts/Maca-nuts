@@ -1,0 +1,88 @@
+name: Update profile graphics
+
+on:
+  schedule:
+    - cron: '17 18 * * *' # 03:17 Japan time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/profile.yml'
+      - 'scripts/language_chart.py'
+
+permissions: {}
+
+concurrency:
+  group: profile-graphics-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Generate language charts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/language_chart.py
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            generated/snake-light.svg?palette=github-light
+            generated/snake-dark.svg?palette=github-dark
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: profile-graphics
+          path: generated/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: profile-graphics
+          path: ${{ runner.temp }}/profile-graphics
+      - name: Publish graphics to profile-assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GRAPHICS: ${{ runner.temp }}/profile-graphics
+        run: |
+          set -euo pipefail
+          for file in languages-light.svg languages-dark.svg snake-light.svg snake-dark.svg; do
+            test -s "$GRAPHICS/$file"
+          done
+          mkdir "$RUNNER_TEMP/profile-repo"
+          cd "$RUNNER_TEMP/profile-repo"
+          git init
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $auth"
+          remote_ref=$(git ls-remote --heads origin refs/heads/profile-assets)
+          if [ -n "$remote_ref" ]; then
+            git fetch --depth=1 origin refs/heads/profile-assets
+            git checkout -B profile-assets FETCH_HEAD
+          else
+            git checkout --orphan profile-assets
+          fi
+          cp "$GRAPHICS"/{languages-light,languages-dark,snake-light,snake-dark}.svg .
+          git add languages-light.svg languages-dark.svg snake-light.svg snake-dark.svg
+          if git diff --cached --quiet; then
+            echo 'Graphics are unchanged.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update profile graphics'
+          git push origin HEAD:refs/heads/profile-assets

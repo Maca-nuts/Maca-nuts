@@ -77,6 +77,13 @@ class ChartTests(unittest.TestCase):
         self.assertIn("25.0%", svg)
         ET.fromstring(svg)
 
+    def test_github_language_colors_are_independent_of_rank(self):
+        for totals in ({"C": 3, "Python": 1}, {"Python": 3, "C": 1}):
+            svg = chart_svg(totals)
+            self.assertIn('stroke="#555555"', svg)
+            self.assertIn('stroke="#3572A5"', svg)
+        self.assertIn('stroke="#8b949e"', chart_svg({"Unknown language": 1}))
+
 
 if __name__ == "__main__":
     unittest.main()

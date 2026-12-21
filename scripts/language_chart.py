@@ -9,7 +9,40 @@ from urllib.request import Request, urlopen
 from xml.sax.saxutils import escape
 
 
-COLORS = ["#3572A5", "#f34b7d", "#f1e05a", "#e34c26", "#563d7c", "#89e051", "#8b949e"]
+# Colors from GitHub Linguist's languages.yml.
+# https://github.com/github-linguist/linguist/blob/main/lib/linguist/languages.yml
+LANGUAGE_COLORS = {
+    "Python": "#3572A5",
+    "C++": "#f34b7d",
+    "JavaScript": "#f1e05a",
+    "Rust": "#dea584",
+    "C": "#555555",
+    "TypeScript": "#3178c6",
+    "Java": "#b07219",
+    "Go": "#00ADD8",
+    "C#": "#7355dd",
+    "Ruby": "#701516",
+    "HTML": "#e34c26",
+    "CSS": "#663399",
+    "Shell": "#89e051",
+    "Jupyter Notebook": "#DA5B0B",
+    "Dart": "#00B4AB",
+    "Kotlin": "#A97BFF",
+    "Swift": "#F05138",
+    "Objective-C": "#438eff",
+    "PHP": "#4F5D95",
+    "Lua": "#000080",
+    "R": "#198CE7",
+    "MATLAB": "#e16737",
+    "Scala": "#c22d40",
+    "Assembly": "#6E4C13",
+    "Dockerfile": "#384d54",
+    "CMake": "#DA3434",
+    "Makefile": "#427819",
+    "Vue": "#41b883",
+    "TeX": "#3D6117",
+}
+DEFAULT_COLOR = "#8b949e"
 
 
 def fetch_json(path):
@@ -73,7 +106,7 @@ def chart_svg(totals, dark=False):
         parts.append(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{border}" stroke-width="24"/>')
         parts.append(f'<text x="220" y="110" font-size="14">No language data</text>')
     for index, (name, size) in enumerate(items):
-        color = COLORS[index]
+        color = LANGUAGE_COLORS.get(name, DEFAULT_COLOR)
         fraction = size / total
         length = fraction * circumference
         parts.append(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{color}" stroke-width="24" stroke-dasharray="{length:.4f} {circumference - length:.4f}" stroke-dashoffset="{-offset:.4f}" transform="rotate(-90 {cx} {cy})"/>')

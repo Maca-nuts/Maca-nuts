@@ -8,7 +8,7 @@
 
 ## Tech Stack
 
-<img src="https://skillicons.dev/icons?i=py,cpp,js,html,css" alt="Python, C++" />
+<img src="https://skillicons.dev/icons?i=py,cpp" alt="Python, C++" />
 <img src="https://img.shields.io/badge/ROS_2-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 2" />
 
 ## Languages

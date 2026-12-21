@@ -8,12 +8,10 @@
 
 ## Tech Stack
 
-<img src="https://skillicons.dev/icons?i=py,cpp,js,html,css" alt="Python, C++, JavaScript, HTML, CSS" />
+<img src="https://skillicons.dev/icons?i=py,cpp,js,html,css" alt="Python, C++" />
 <img src="https://img.shields.io/badge/ROS_2-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 2" />
 
 ## Languages
-
-公開リポジトリの言語別コード量（バイト数）。フォークとアーカイブ済みのリポジトリは除外しています。
 
 ![使用言語](https://raw.githubusercontent.com/Maca-nuts/Maca-nuts/profile-assets/languages-light.svg#gh-light-mode-only)
 ![使用言語](https://raw.githubusercontent.com/Maca-nuts/Maca-nuts/profile-assets/languages-dark.svg#gh-dark-mode-only)

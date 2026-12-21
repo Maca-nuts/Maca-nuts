@@ -30,7 +30,7 @@
 
 ## Languages
 
-公開・非公開の所有リポジトリの言語別コード量（バイト数）。フォークとアーカイブ済みのリポジトリは除外しています。非公開分の更新には Actions の `PROFILE_READ_TOKEN` が必要です。
+公開・非公開の所有リポジトリごとに言語別バイト数の比率を求め、等しい重みで平均しています。フォーク、アーカイブ済み、言語データが空のリポジトリは除外しています。非公開分の更新には Actions の `PROFILE_READ_TOKEN` が必要です。
 
 ![使用言語](https://raw.githubusercontent.com/Maca-nuts/Maca-nuts/profile-assets/languages-light.svg#gh-light-mode-only)
 ![使用言語](https://raw.githubusercontent.com/Maca-nuts/Maca-nuts/profile-assets/languages-dark.svg#gh-dark-mode-only)

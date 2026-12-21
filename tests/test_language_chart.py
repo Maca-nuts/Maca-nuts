@@ -14,11 +14,40 @@ class ChartTests(unittest.TestCase):
                 {"name": "public", "owner": {"login": "Owner"}, "fork": False, "archived": False, "private": False},
                 {"name": "private", "owner": {"login": "Owner"}, "fork": False, "archived": False, "private": True},
                 {"name": "fork", "owner": {"login": "Owner"}, "fork": True, "archived": False},
+                {"name": "archived", "owner": {"login": "Owner"}, "fork": False, "archived": True},
+                {"name": "other", "owner": {"login": "Other"}, "fork": False, "archived": False},
+                {"name": "empty", "owner": {"login": "Owner"}, "fork": False, "archived": False},
             ],
-            {"Python": 3}, {"Python": 2, "C": 5},
+            {"Python": 3}, {"Python": 200, "C": 500}, {},
         ]
-        self.assertEqual(collect_languages("owner"), {"Python": 5, "C": 5})
-        self.assertEqual(fetch.call_count, 4)
+        shares = collect_languages("owner")
+        self.assertAlmostEqual(shares["Python"], (1 + 2 / 7) / 2)
+        self.assertAlmostEqual(shares["C"], (5 / 7) / 2)
+        self.assertEqual(fetch.call_count, 5)
+
+    @patch("scripts.language_chart.fetch_json")
+    def test_large_repository_has_equal_weight(self, fetch):
+        repos = [{"name": name, "owner": {"login": "Owner"}, "fork": False, "archived": False}
+                 for name in ("large", "small")]
+        fetch.side_effect = [{"login": "Owner"}, repos, {"C": 1000000}, {"Python": 1}]
+        self.assertEqual(collect_languages("Owner"), {"C": 0.5, "Python": 0.5})
+
+    @patch("scripts.language_chart.fetch_json")
+    def test_all_repositories_empty(self, fetch):
+        fetch.side_effect = [{"login": "Owner"}, [
+            {"name": "empty", "owner": {"login": "Owner"}, "fork": False, "archived": False}
+        ], {}]
+        self.assertEqual(collect_languages("Owner"), {})
+
+    @patch("scripts.language_chart.fetch_json")
+    def test_collects_all_pages(self, fetch):
+        skipped = [{"name": str(i), "owner": {"login": "Owner"}, "fork": True, "archived": False}
+                   for i in range(100)]
+        fetch.side_effect = [{"login": "Owner"}, skipped, [
+            {"name": "last", "owner": {"login": "Owner"}, "fork": False, "archived": False}
+        ], {"C": 10}]
+        self.assertEqual(collect_languages("Owner"), {"C": 1.0})
+        self.assertIn("page=2", fetch.call_args_list[2].args[0])
 
     @patch("scripts.language_chart.fetch_json")
     def test_rejects_another_accounts_token(self, fetch):

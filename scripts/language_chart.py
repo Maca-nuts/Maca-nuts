@@ -3,7 +3,6 @@
 import json
 import math
 import os
-from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -28,9 +27,11 @@ def fetch_json(path):
 
 
 def collect_languages(owner):
+    """Average language shares across eligible repositories with language data."""
     if fetch_json("/user")["login"].casefold() != owner.casefold():
         raise RuntimeError("Token must belong to the profile owner")
-    totals = Counter()
+    shares = {}
+    repository_count = 0
     page = 1
     while True:
         repos = fetch_json(f"/user/repos?affiliation=owner&visibility=all&per_page=100&page={page}")
@@ -38,10 +39,16 @@ def collect_languages(owner):
             if repo["owner"]["login"].casefold() != owner.casefold() or repo["fork"] or repo["archived"]:
                 continue
             name = quote(repo["name"], safe="")
-            for language, size in fetch_json(f"/repos/{quote(owner, safe='')}/{name}/languages").items():
-                totals[language] += size
+            languages = fetch_json(f"/repos/{quote(owner, safe='')}/{name}/languages")
+            size_total = sum(size for size in languages.values() if size > 0)
+            if not size_total:
+                continue
+            repository_count += 1
+            for language, size in languages.items():
+                if size > 0:
+                    shares[language] = shares.get(language, 0.0) + size / size_total
         if len(repos) < 100:
-            return totals
+            return {language: share / repository_count for language, share in shares.items()}
         page += 1
 
 
@@ -55,7 +62,7 @@ def chart_svg(totals, dark=False):
         items = items[:6] + [("Other", sum(size for _, size in items[6:]))]
     total = sum(size for _, size in items)
     height = max(230, 52 + 26 * len(items))
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="{height}" viewBox="0 0 520 {height}" role="img" aria-label="Repository language distribution">',
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="{height}" viewBox="0 0 520 {height}" role="img" aria-label="Mean repository language share">',
              f'<rect x="1" y="1" width="518" height="{height - 2}" rx="12" fill="{background}" stroke="{border}"/>',
              f'<g font-family="system-ui, sans-serif" fill="{foreground}">',
              '<text x="20" y="29" font-size="17" font-weight="600">Repository languages</text>']

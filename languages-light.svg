@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="230" viewBox="0 0 520 230" role="img" aria-label="Public repository language distribution">
+<rect x="1" y="1" width="518" height="228" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<g font-family="system-ui, sans-serif" fill="#24292f">
+<text x="20" y="29" font-size="17" font-weight="600">Public repository languages</text>
+<circle cx="110" cy="130.0" r="65" fill="none" stroke="#3572A5" stroke-width="24" stroke-dasharray="332.0879 76.3192" stroke-dashoffset="-0.0000" transform="rotate(-90 110 130.0)"/>
+<circle cx="220" cy="52" r="6" fill="#3572A5"/><text x="235" y="57" font-size="14">Python</text><text x="494" y="57" text-anchor="end" font-size="14">81.3%</text>
+<circle cx="110" cy="130.0" r="65" fill="none" stroke="#f34b7d" stroke-width="24" stroke-dasharray="38.0643 370.3428" stroke-dashoffset="-332.0879" transform="rotate(-90 110 130.0)"/>
+<circle cx="220" cy="78" r="6" fill="#f34b7d"/><text x="235" y="83" font-size="14">C++</text><text x="494" y="83" text-anchor="end" font-size="14">9.3%</text>
+<circle cx="110" cy="130.0" r="65" fill="none" stroke="#f1e05a" stroke-width="24" stroke-dasharray="21.6341 386.7729" stroke-dashoffset="-370.1521" transform="rotate(-90 110 130.0)"/>
+<circle cx="220" cy="104" r="6" fill="#f1e05a"/><text x="235" y="109" font-size="14">Jupyter Notebook</text><text x="494" y="109" text-anchor="end" font-size="14">5.3%</text>
+<circle cx="110" cy="130.0" r="65" fill="none" stroke="#e34c26" stroke-width="24" stroke-dasharray="9.6810 398.7261" stroke-dashoffset="-391.7863" transform="rotate(-90 110 130.0)"/>
+<circle cx="220" cy="130" r="6" fill="#e34c26"/><text x="235" y="135" font-size="14">JavaScript</text><text x="494" y="135" text-anchor="end" font-size="14">2.4%</text>
+<circle cx="110" cy="130.0" r="65" fill="none" stroke="#563d7c" stroke-width="24" stroke-dasharray="5.8484 402.5587" stroke-dashoffset="-401.4673" transform="rotate(-90 110 130.0)"/>
+<circle cx="220" cy="156" r="6" fill="#563d7c"/><text x="235" y="161" font-size="14">CMake</text><text x="494" y="161" text-anchor="end" font-size="14">1.4%</text>
+<circle cx="110" cy="130.0" r="65" fill="none" stroke="#89e051" stroke-width="24" stroke-dasharray="1.0914 407.3156" stroke-dashoffset="-407.3156" transform="rotate(-90 110 130.0)"/>
+<circle cx="220" cy="182" r="6" fill="#89e051"/><text x="235" y="187" font-size="14">Shell</text><text x="494" y="187" text-anchor="end" font-size="14">0.3%</text>
+</g></svg>

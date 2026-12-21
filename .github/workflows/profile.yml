@@ -22,14 +22,20 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      HAS_PROFILE_READ_TOKEN: ${{ secrets.PROFILE_READ_TOKEN != '' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Generate language charts
+        if: env.HAS_PROFILE_READ_TOKEN == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_READ_TOKEN: ${{ secrets.PROFILE_READ_TOKEN }}
         run: python3 scripts/language_chart.py
+      - name: Preserve existing language charts when token is absent
+        if: env.HAS_PROFILE_READ_TOKEN != 'true'
+        run: echo '::warning::PROFILE_READ_TOKEN is not configured; language charts will remain unchanged.'
       - name: Generate contribution snake
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
@@ -60,7 +66,7 @@ jobs:
           GRAPHICS: ${{ runner.temp }}/profile-graphics
         run: |
           set -euo pipefail
-          for file in languages-light.svg languages-dark.svg snake-light.svg snake-dark.svg; do
+          for file in snake-light.svg snake-dark.svg; do
             test -s "$GRAPHICS/$file"
           done
           mkdir "$RUNNER_TEMP/profile-repo"
@@ -76,8 +82,14 @@ jobs:
           else
             git checkout --orphan profile-assets
           fi
-          cp "$GRAPHICS"/{languages-light,languages-dark,snake-light,snake-dark}.svg .
-          git add languages-light.svg languages-dark.svg snake-light.svg snake-dark.svg
+          cp "$GRAPHICS"/{snake-light,snake-dark}.svg .
+          git add snake-light.svg snake-dark.svg
+          if [ -f "$GRAPHICS/languages-light.svg" ] || [ -f "$GRAPHICS/languages-dark.svg" ]; then
+            test -s "$GRAPHICS/languages-light.svg"
+            test -s "$GRAPHICS/languages-dark.svg"
+            cp "$GRAPHICS"/{languages-light,languages-dark}.svg .
+            git add languages-light.svg languages-dark.svg
+          fi
           if git diff --cached --quiet; then
             echo 'Graphics are unchanged.'
             exit 0

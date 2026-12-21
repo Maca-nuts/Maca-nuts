@@ -1,10 +1,32 @@
 import unittest
 import xml.etree.ElementTree as ET
+from unittest.mock import patch
 
-from scripts.language_chart import chart_svg
+from scripts.language_chart import chart_svg, collect_languages
 
 
 class ChartTests(unittest.TestCase):
+    @patch("scripts.language_chart.fetch_json")
+    def test_collects_private_and_public_owned_repositories(self, fetch):
+        fetch.side_effect = [
+            {"login": "Owner"},
+            [
+                {"name": "public", "owner": {"login": "Owner"}, "fork": False, "archived": False, "private": False},
+                {"name": "private", "owner": {"login": "Owner"}, "fork": False, "archived": False, "private": True},
+                {"name": "fork", "owner": {"login": "Owner"}, "fork": True, "archived": False},
+            ],
+            {"Python": 3}, {"Python": 2, "C": 5},
+        ]
+        self.assertEqual(collect_languages("owner"), {"Python": 5, "C": 5})
+        self.assertEqual(fetch.call_count, 4)
+
+    @patch("scripts.language_chart.fetch_json")
+    def test_rejects_another_accounts_token(self, fetch):
+        fetch.return_value = {"login": "another"}
+        with self.assertRaises(RuntimeError):
+            collect_languages("owner")
+        self.assertEqual(fetch.call_count, 1)
+
     def test_empty_and_theme(self):
         light = chart_svg({})
         dark = chart_svg({}, dark=True)

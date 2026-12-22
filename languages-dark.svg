@@ -2,18 +2,18 @@
 <rect x="1" y="1" width="518" height="232" rx="12" fill="#0d1117" stroke="#30363d"/>
 <g font-family="system-ui, sans-serif" fill="#e6edf3">
 <text x="20" y="29" font-size="17" font-weight="600">Repository languages</text>
-<circle cx="110" cy="132.0" r="65" fill="none" stroke="#3572A5" stroke-width="24" stroke-dasharray="169.5151 238.8920" stroke-dashoffset="-0.0000" transform="rotate(-90 110 132.0)"/>
-<circle cx="220" cy="52" r="6" fill="#3572A5"/><text x="235" y="57" font-size="14">Python</text><text x="494" y="57" text-anchor="end" font-size="14">41.5%</text>
-<circle cx="110" cy="132.0" r="65" fill="none" stroke="#f34b7d" stroke-width="24" stroke-dasharray="46.4722 361.9348" stroke-dashoffset="-169.5151" transform="rotate(-90 110 132.0)"/>
-<circle cx="220" cy="78" r="6" fill="#f34b7d"/><text x="235" y="83" font-size="14">C++</text><text x="494" y="83" text-anchor="end" font-size="14">11.4%</text>
-<circle cx="110" cy="132.0" r="65" fill="none" stroke="#f1e05a" stroke-width="24" stroke-dasharray="40.8575 367.5495" stroke-dashoffset="-215.9873" transform="rotate(-90 110 132.0)"/>
-<circle cx="220" cy="104" r="6" fill="#f1e05a"/><text x="235" y="109" font-size="14">JavaScript</text><text x="494" y="109" text-anchor="end" font-size="14">10.0%</text>
-<circle cx="110" cy="132.0" r="65" fill="none" stroke="#dea584" stroke-width="24" stroke-dasharray="32.2864 376.1206" stroke-dashoffset="-256.8449" transform="rotate(-90 110 132.0)"/>
-<circle cx="220" cy="130" r="6" fill="#dea584"/><text x="235" y="135" font-size="14">Rust</text><text x="494" y="135" text-anchor="end" font-size="14">7.9%</text>
-<circle cx="110" cy="132.0" r="65" fill="none" stroke="#555555" stroke-width="24" stroke-dasharray="28.0048 380.4023" stroke-dashoffset="-289.1313" transform="rotate(-90 110 132.0)"/>
-<circle cx="220" cy="156" r="6" fill="#555555"/><text x="235" y="161" font-size="14">C</text><text x="494" y="161" text-anchor="end" font-size="14">6.9%</text>
-<circle cx="110" cy="132.0" r="65" fill="none" stroke="#3178c6" stroke-width="24" stroke-dasharray="20.0401 388.3670" stroke-dashoffset="-317.1361" transform="rotate(-90 110 132.0)"/>
-<circle cx="220" cy="182" r="6" fill="#3178c6"/><text x="235" y="187" font-size="14">TypeScript</text><text x="494" y="187" text-anchor="end" font-size="14">4.9%</text>
-<circle cx="110" cy="132.0" r="65" fill="none" stroke="#8b949e" stroke-width="24" stroke-dasharray="71.2309 337.1761" stroke-dashoffset="-337.1761" transform="rotate(-90 110 132.0)"/>
-<circle cx="220" cy="208" r="6" fill="#8b949e"/><text x="235" y="213" font-size="14">Other</text><text x="494" y="213" text-anchor="end" font-size="14">17.4%</text>
+<circle cx="110" cy="132.0" r="65" fill="none" stroke="#3572A5" stroke-width="24" stroke-dasharray="179.9017 228.5054" stroke-dashoffset="-0.0000" transform="rotate(-90 110 132.0)"/>
+<circle cx="220" cy="52" r="6" fill="#3572A5"/><text x="235" y="57" font-size="14">Python</text><text x="494" y="57" text-anchor="end" font-size="14">44.0%</text>
+<circle cx="110" cy="132.0" r="65" fill="none" stroke="#f34b7d" stroke-width="24" stroke-dasharray="44.4517 363.9553" stroke-dashoffset="-179.9017" transform="rotate(-90 110 132.0)"/>
+<circle cx="220" cy="78" r="6" fill="#f34b7d"/><text x="235" y="83" font-size="14">C++</text><text x="494" y="83" text-anchor="end" font-size="14">10.9%</text>
+<circle cx="110" cy="132.0" r="65" fill="none" stroke="#f1e05a" stroke-width="24" stroke-dasharray="38.9069 369.5002" stroke-dashoffset="-224.3534" transform="rotate(-90 110 132.0)"/>
+<circle cx="220" cy="104" r="6" fill="#f1e05a"/><text x="235" y="109" font-size="14">JavaScript</text><text x="494" y="109" text-anchor="end" font-size="14">9.5%</text>
+<circle cx="110" cy="132.0" r="65" fill="none" stroke="#dea584" stroke-width="24" stroke-dasharray="31.0799 377.3271" stroke-dashoffset="-263.2602" transform="rotate(-90 110 132.0)"/>
+<circle cx="220" cy="130" r="6" fill="#dea584"/><text x="235" y="135" font-size="14">Rust</text><text x="494" y="135" text-anchor="end" font-size="14">7.6%</text>
+<circle cx="110" cy="132.0" r="65" fill="none" stroke="#555555" stroke-width="24" stroke-dasharray="26.7872 381.6199" stroke-dashoffset="-294.3402" transform="rotate(-90 110 132.0)"/>
+<circle cx="220" cy="156" r="6" fill="#555555"/><text x="235" y="161" font-size="14">C</text><text x="494" y="161" text-anchor="end" font-size="14">6.6%</text>
+<circle cx="110" cy="132.0" r="65" fill="none" stroke="#3178c6" stroke-width="24" stroke-dasharray="19.1688 389.2383" stroke-dashoffset="-321.1274" transform="rotate(-90 110 132.0)"/>
+<circle cx="220" cy="182" r="6" fill="#3178c6"/><text x="235" y="187" font-size="14">TypeScript</text><text x="494" y="187" text-anchor="end" font-size="14">4.7%</text>
+<circle cx="110" cy="132.0" r="65" fill="none" stroke="#8b949e" stroke-width="24" stroke-dasharray="68.1109 340.2961" stroke-dashoffset="-340.2961" transform="rotate(-90 110 132.0)"/>
+<circle cx="220" cy="208" r="6" fill="#8b949e"/><text x="235" y="213" font-size="14">Other</text><text x="494" y="213" text-anchor="end" font-size="14">16.7%</text>
 </g></svg>

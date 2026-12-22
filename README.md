@@ -1,5 +1,4 @@
 ## Hi there 👋 
-<img src="https://avatars.githubusercontent.com/u/252583932?v=4" width="20%"/>
 
 マカダミアナッツが好きなのでマカナツです
 

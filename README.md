@@ -4,8 +4,6 @@
 
 豊橋でロボコンやってます
 
-組み込み開発・ロボット制御・機械学習などに興味があります
-
 ----
 ![使用言語](https://raw.githubusercontent.com/Maca-nuts/Maca-nuts/profile-assets/languages-light.svg#gh-light-mode-only)
 ![使用言語](https://raw.githubusercontent.com/Maca-nuts/Maca-nuts/profile-assets/languages-dark.svg#gh-dark-mode-only)

@@ -1,15 +1,6 @@
 ## Hi there 👋 
 
 マカダミアナッツが好きなのでマカナツです
-
-豊橋でロボコンやってます
-
-----
-![使用言語](https://raw.githubusercontent.com/Maca-nuts/Maca-nuts/profile-assets/languages-light.svg#gh-light-mode-only)
-![使用言語](https://raw.githubusercontent.com/Maca-nuts/Maca-nuts/profile-assets/languages-dark.svg#gh-dark-mode-only)
-
-### へび
-
 ![Contribution Snake](https://raw.githubusercontent.com/Maca-nuts/Maca-nuts/profile-assets/snake-light.svg#gh-light-mode-only)
 ![Contribution Snake](https://raw.githubusercontent.com/Maca-nuts/Maca-nuts/profile-assets/snake-dark.svg#gh-dark-mode-only)
 
